@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMG — Customer Discovery Survey</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=Playfair+Display:ital@1&display=swap');
+
+  :root {
+    --green: #2B5F5A;
+    --green-light: #3a7a74;
+    --gold: #A67C52;
+    --gold-light: #c49a6e;
+    --cream: #F2EDE1;
+    --cream-dark: #e5dfd0;
+    --dark: #1C1C1C;
+    --muted: #6b7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--green);
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dark);
+  }
+
+  .hero {
+    background: var(--green);
+    padding: 40px 24px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 18px;
+    opacity: 0.85;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(34px, 9vw, 54px);
+    letter-spacing: 2px;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    color: rgba(245,240,232,0.65);
+    font-size: 14px;
+    max-width: 360px;
+    margin: 0 auto 22px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+
+  .survey-wrap {
+    background: var(--cream);
+    border-radius: 20px 20px 0 0;
+    padding: 32px 22px 80px;
+    min-height: 60vh;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .progress-bar-wrap { margin-bottom: 28px; }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .progress-count {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 17px;
+    color: var(--green);
+    letter-spacing: 1px;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--cream-dark);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--gold));
+    border-radius: 2px;
+    transition: width 0.45s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .step { display: none; }
+  .step.active {
+    display: block;
+    animation: fadeUp 0.3s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-label {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .step-question {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(20px, 5vw, 28px);
+    color: var(--green);
+    letter-spacing: 1px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .step-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  .context-box {
+    background: var(--green);
+    color: rgba(245,240,232,0.85);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .context-box strong { color: var(--gold); }
+
+  .options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }
+
+  .option {
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    user-select: none;
+    line-height: 1.4;
+  }
+
+  .option:hover { border-color: var(--gold); background: #fffdf7; transform: translateX(3px); }
+  .option.selected { border-color: var(--green); background: #f0f5f2; }
+
+  .option-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--cream-dark);
+    flex-shrink: 0;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .option.selected .option-dot { background: var(--green); border-color: var(--green); }
+  .option.selected .option-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  .option.check .option-dot { border-radius: 4px; }
+  .option.check.selected .option-dot::after {
+    content: '✓';
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 0;
+    width: auto; height: auto;
+    background: none;
+  }
+
+  .text-input {
+    width: 100%;
+    background: white;
+    border: 2px solid var(--cream-dark);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    resize: none;
+    transition: border-color 0.2s;
+    margin-bottom: 10px;
+    outline: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    display: block;
+  }
+
+  .text-input:focus { border-color: var(--green); }
+  .text-input::placeholder { color: #bbb; }
+
+  .scale-wrap { margin-bottom: 22px; }
+
+  .scale-options {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+
+  .scale-btn {
+    flex: 1;
+    background: white;
+    border: 2px solid var(--cream-dark);
+    border-radius: 8px;
+    padding: 11px 4px;
+    text-align: center;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .scale-btn:hover { border-color: var(--gold); color: var(--dark); }
+  .scale-btn.selected { background: var(--green); border-color: var(--green); color: var(--cream); }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 20px;
+  }
+
+  .section-divider span {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--cream-dark);
+  }
+
+  .nav { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+
+  .btn-next {
+    background: var(--green);
+    color: var(--cream);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+  }
+
+  .btn-next:hover:not(:disabled) { background: var(--green-light); transform: translateY(-1px); }
+  .btn-next:disabled { opacity: 0.38; cursor: not-allowed; }
+
+  .btn-back {
+    background: none;
+    border: 2px solid var(--cream-dark);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover { border-color: var(--muted); color: var(--dark); }
+
+  .skip-link {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    margin-top: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* THANK YOU */
+  #step-thanks { text-align: center; padding: 16px 0; }
+
+  .thanks-icon { font-size: 48px; margin-bottom: 16px; display: block; }
+
+  .thanks-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 38px;
+    color: var(--green);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .thanks-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .discount-card {
+    background: var(--green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .discount-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+
+  .discount-label {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+
+  .discount-amount {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .discount-desc {
+    color: rgba(245,240,232,0.75);
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  .discount-code-wrap {
+    background: rgba(201,168,76,0.15);
+    border: 1.5px dashed rgba(201,168,76,0.5);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .discount-code {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .copy-btn {
+    background: var(--gold);
+    color: var(--green);
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .copy-btn:hover { background: var(--gold-light); }
+
+  .divider { height: 1px; background: var(--cream-dark); margin: 20px 0; }
+
+  .thanks-note { font-size: 13px; color: var(--muted); line-height: 1.7; text-align: left; }
+  .thanks-note a { color: var(--green); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">MARITIME MOBILE GOLF</div>
+  <h1>HELP US <span>BUILD THIS</span></h1>
+  <p>We're launching a mobile golf simulator experience in HRM and want to get it right. Your feedback shapes everything.</p>
+  <div class="hero-badges">
+    <span class="badge">⏱ 8–10 minutes</span>
+    <span class="badge">🎁 15% off your first booking</span>
+    <span class="badge">📍 HRM locals only</span>
+  </div>
+</div>
+
+<div class="survey-wrap">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-meta">
+      <span class="progress-label">Progress</span>
+      <span class="progress-count" id="progressCount">1 / 16</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- ── STEP 1: Who are you ── -->
+  <div class="step active" id="step-1">
+    <div class="step-label">About You — Step 1 of 16</div>
+    <div class="step-question">What best describes your role?</div>
+    <div class="step-sub">We'll tailor the next questions to your situation.</div>
+    <div class="options" id="opts-role">
+      <div class="option" data-value="corporate" onclick="selectOption(this,'opts-role',1)">
+        <div class="option-dot"></div> Business owner, HR manager, or office admin
+      </div>
+      <div class="option" data-value="planner" onclick="selectOption(this,'opts-role',1)">
+        <div class="option-dot"></div> Event or party planner
+      </div>
+      <div class="option" data-value="venue" onclick="selectOption(this,'opts-role',1)">
+        <div class="option-dot"></div> Bar, restaurant, or venue owner / manager
+      </div>
+      <div class="option" data-value="other" onclick="selectOption(this,'opts-role',1)">
+        <div class="option-dot"></div> Something else
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-next" id="next-1" onclick="goTo(2)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: Decision maker ── -->
+  <div class="step" id="step-2">
+    <div class="step-label">About You — Step 2 of 16</div>
+    <div class="step-question" id="q2-text">Who makes the final call on booking an event or entertainment?</div>
+    <div class="step-sub" id="q2-sub">We want to make sure we're talking to the right people.</div>
+    <div class="options" id="opts-dm">
+      <div class="option" data-value="me" onclick="selectOption(this,'opts-dm',2)">
+        <div class="option-dot"></div> I do — it's my decision
+      </div>
+      <div class="option" data-value="me_approval" onclick="selectOption(this,'opts-dm',2)">
+        <div class="option-dot"></div> I recommend it, but need approval from someone above me
+      </div>
+      <div class="option" data-value="client" onclick="selectOption(this,'opts-dm',2)">
+        <div class="option-dot"></div> My client makes the final call — I just source options
+      </div>
+      <div class="option" data-value="committee" onclick="selectOption(this,'opts-dm',2)">
+        <div class="option-dot"></div> It's a group decision — team or committee
+      </div>
+      <div class="option" data-value="other" onclick="selectOption(this,'opts-dm',2)">
+        <div class="option-dot"></div> Someone else entirely
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(1)">← BACK</button>
+      <button class="btn-next" id="next-2" onclick="goTo(3)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: Event frequency ── -->
+  <div class="step" id="step-3">
+    <div class="step-label">Your Events — Step 3 of 16</div>
+    <div class="step-question" id="q3-text">How often do you organize or book group events?</div>
+    <div class="step-sub" id="q3-sub">Staff outings, client events, private parties — anything where a group gets together.</div>
+    <div class="options" id="opts-freq">
+      <div class="option" data-value="never" onclick="selectOption(this,'opts-freq',3)">
+        <div class="option-dot"></div> Rarely or never
+      </div>
+      <div class="option" data-value="once" onclick="selectOption(this,'opts-freq',3)">
+        <div class="option-dot"></div> Once a year
+      </div>
+      <div class="option" data-value="few" onclick="selectOption(this,'opts-freq',3)">
+        <div class="option-dot"></div> 2–4 times a year
+      </div>
+      <div class="option" data-value="often" onclick="selectOption(this,'opts-freq',3)">
+        <div class="option-dot"></div> Monthly or more
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(2)">← BACK</button>
+      <button class="btn-next" id="next-3" onclick="goTo(4)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: Group size ── -->
+  <div class="step" id="step-4">
+    <div class="step-label">Your Events — Step 4 of 16</div>
+    <div class="step-question">What size are these groups typically?</div>
+    <div class="step-sub">Think about the events you organize most often.</div>
+    <div class="options" id="opts-size">
+      <div class="option" data-value="small" onclick="selectOption(this,'opts-size',4)">
+        <div class="option-dot"></div> Small — under 10 people
+      </div>
+      <div class="option" data-value="medium" onclick="selectOption(this,'opts-size',4)">
+        <div class="option-dot"></div> Medium — 10 to 30 people
+      </div>
+      <div class="option" data-value="large" onclick="selectOption(this,'opts-size',4)">
+        <div class="option-dot"></div> Large — 30 to 75 people
+      </div>
+      <div class="option" data-value="xlarge" onclick="selectOption(this,'opts-size',4)">
+        <div class="option-dot"></div> Very large — 75+ people
+      </div>
+      <div class="option" data-value="varies" onclick="selectOption(this,'opts-size',4)">
+        <div class="option-dot"></div> It varies a lot
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(3)">← BACK</button>
+      <button class="btn-next" id="next-4" onclick="goTo(5)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 5: Timing / seasonality ── -->
+  <div class="step" id="step-5">
+    <div class="step-label">Your Events — Step 5 of 16</div>
+    <div class="step-question">When do these events usually happen?</div>
+    <div class="step-sub">Select all that apply — this helps us plan capacity.</div>
+    <div class="options" id="opts-timing">
+      <div class="option check" data-value="winter" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Winter (Nov – Feb) — holiday parties, indoor season
+      </div>
+      <div class="option check" data-value="spring" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Spring (Mar – May) — fiscal year-end, team resets
+      </div>
+      <div class="option check" data-value="summer" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Summer (Jun – Aug) — summer socials, patios
+      </div>
+      <div class="option check" data-value="fall" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Fall (Sep – Oct) — back to business, client events
+      </div>
+      <div class="option check" data-value="anytime" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> No real pattern — happens year-round
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(4)">← BACK</button>
+      <button class="btn-next" onclick="goTo(6)">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 6: Pain points ── -->
+  <div class="step" id="step-6">
+    <div class="step-label">The Problem — Step 6 of 16</div>
+    <div class="step-question">What's the biggest headache when planning a group event?</div>
+    <div class="step-sub">Pick the one that frustrates you most — be honest, this is the whole point.</div>
+    <div class="options" id="opts-pain">
+      <div class="option" data-value="ideas" onclick="selectOption(this,'opts-pain',6)">
+        <div class="option-dot"></div> Coming up with fresh, unique ideas people haven't done before
+      </div>
+      <div class="option" data-value="logistics" onclick="selectOption(this,'opts-pain',6)">
+        <div class="option-dot"></div> Logistics — finding a venue, travel, setup, teardown
+      </div>
+      <div class="option" data-value="budget" onclick="selectOption(this,'opts-pain',6)">
+        <div class="option-dot"></div> Keeping it within budget while still feeling premium
+      </div>
+      <div class="option" data-value="crowd" onclick="selectOption(this,'opts-pain',6)">
+        <div class="option-dot"></div> Finding something that works for everyone in the group
+      </div>
+      <div class="option" data-value="vendors" onclick="selectOption(this,'opts-pain',6)">
+        <div class="option-dot"></div> Finding reliable vendors who show up and deliver
+      </div>
+      <div class="option" data-value="none" onclick="selectOption(this,'opts-pain',6)">
+        <div class="option-dot"></div> Honestly, it's not that hard for me
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(5)">← BACK</button>
+      <button class="btn-next" id="next-6" onclick="goTo(7)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 7: How they find vendors ── -->
+  <div class="step" id="step-7">
+    <div class="step-label">The Problem — Step 7 of 16</div>
+    <div class="step-question">How do you usually find entertainment options for events?</div>
+    <div class="step-sub">Select all that apply.</div>
+    <div class="options" id="opts-discover">
+      <div class="option check" data-value="google" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Google search
+      </div>
+      <div class="option check" data-value="word_of_mouth" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Word of mouth / colleague recommendations
+      </div>
+      <div class="option check" data-value="linkedin" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> LinkedIn
+      </div>
+      <div class="option check" data-value="instagram" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Instagram or Facebook
+      </div>
+      <div class="option check" data-value="events_directory" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Local events directories or boards
+      </div>
+      <div class="option check" data-value="planner" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Through an event planner I work with
+      </div>
+      <div class="option check" data-value="repeat" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> I usually just reuse vendors I've used before
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(6)">← BACK</button>
+      <button class="btn-next" onclick="goTo(8)">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 8: What they compare against ── -->
+  <div class="step" id="step-8">
+    <div class="step-label">The Market — Step 8 of 16</div>
+    <div class="step-question">What entertainment options have you used or seriously considered?</div>
+    <div class="step-sub">Select all that apply — helps us understand what we're up against.</div>
+    <div class="options" id="opts-comp">
+      <div class="option check" data-value="escape" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Escape rooms
+      </div>
+      <div class="option check" data-value="axe" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Axe throwing
+      </div>
+      <div class="option check" data-value="casino" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Casino nights
+      </div>
+      <div class="option check" data-value="photo" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Photo booths or 360 booths
+      </div>
+      <div class="option check" data-value="golf_outdoor" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Outdoor golf or mini golf
+      </div>
+      <div class="option check" data-value="trivia" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Trivia or pub nights
+      </div>
+      <div class="option check" data-value="bowling" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Bowling
+      </div>
+      <div class="option check" data-value="cooking" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Cooking or paint nights
+      </div>
+      <div class="option check" data-value="none" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> None of these
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(7)">← BACK</button>
+      <button class="btn-next" onclick="goTo(9)">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 9: Budget ── -->
+  <div class="step" id="step-9">
+    <div class="step-label">Budget — Step 9 of 16</div>
+    <div class="step-question" id="q9-text">What's a reasonable budget for group entertainment?</div>
+    <div class="step-sub" id="q9-sub">For a group of 10–25 people. What feels like good value vs. overpriced?</div>
+    <div class="options" id="opts-budget">
+      <div class="option" data-value="under300" onclick="selectOption(this,'opts-budget',9)">
+        <div class="option-dot"></div> Under $300 — needs to be affordable
+      </div>
+      <div class="option" data-value="300to500" onclick="selectOption(this,'opts-budget',9)">
+        <div class="option-dot"></div> $300 – $500 — solid mid-range
+      </div>
+      <div class="option" data-value="500to800" onclick="selectOption(this,'opts-budget',9)">
+        <div class="option-dot"></div> $500 – $800 — happy to pay for quality
+      </div>
+      <div class="option" data-value="over800" onclick="selectOption(this,'opts-budget',9)">
+        <div class="option-dot"></div> Over $800 — no limit if it's worth it
+      </div>
+      <div class="option" data-value="depends" onclick="selectOption(this,'opts-budget',9)">
+        <div class="option-dot"></div> Depends on the event — it varies
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(8)">← BACK</button>
+      <button class="btn-next" id="next-9" onclick="goTo(10)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 10: Concept reaction ── -->
+  <div class="step" id="step-10">
+    <div class="step-label">The Concept — Step 10 of 16</div>
+    <div class="step-question">Here's what we're building — what's your gut reaction?</div>
+    <div class="context-box">
+      <strong>Maritime Mobile Golf</strong> brings a professional golf simulator directly to your location — office, bar, event space, backyard, wherever. We set up everything, run the experience, and tear it all down. Groups of 10–30 people. No golf experience needed — it's fun for everyone.
+    </div>
+    <div class="scale-wrap">
+      <div class="scale-options" id="opts-react">
+        <div class="scale-btn" data-value="1" onclick="selectScale(this,'opts-react',10)">1</div>
+        <div class="scale-btn" data-value="2" onclick="selectScale(this,'opts-react',10)">2</div>
+        <div class="scale-btn" data-value="3" onclick="selectScale(this,'opts-react',10)">3</div>
+        <div class="scale-btn" data-value="4" onclick="selectScale(this,'opts-react',10)">4</div>
+        <div class="scale-btn" data-value="5" onclick="selectScale(this,'opts-react',10)">5</div>
+      </div>
+      <div class="scale-labels">
+        <span>Not for me</span>
+        <span>I'd book this</span>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>Tell Us More</span></div>
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">What was your first thought when you read that?</div>
+    <div class="step-sub">Be honest — good or bad. Your exact words here help us more than anything.</div>
+    <textarea class="text-input" id="first-reaction-text" rows="3" placeholder="e.g. 'That sounds awesome for our holiday party' or 'I'm not sure golf would work for our team...'"></textarea>
+
+    <div class="section-divider"><span>Best Fit</span></div>
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">What type of event would this work best for?</div>
+    <div class="step-sub">Select all that feel like a natural fit.</div>
+    <div class="options" id="opts-usecase">
+      <div class="option check" data-value="staff_event" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Staff team-building or appreciation event
+      </div>
+      <div class="option check" data-value="client_event" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Client entertainment or appreciation night
+      </div>
+      <div class="option check" data-value="private_party" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Private party (birthday, milestone, celebration)
+      </div>
+      <div class="option check" data-value="venue_night" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Themed night at a bar or restaurant
+      </div>
+      <div class="option check" data-value="fundraiser" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Charity event or fundraiser
+      </div>
+      <div class="option check" data-value="none" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Honestly not sure it fits anything I do
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(9)">← BACK</button>
+      <button class="btn-next" id="next-10" onclick="goTo(11)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 11: MMG Pricing ── -->
+  <div class="step" id="step-11">
+    <div class="step-label">Pricing — Step 11 of 16</div>
+    <div class="step-question">Here's what we charge — does it feel right?</div>
+    <div class="step-sub">We have three packages. Read them and tell us honestly what you think.</div>
+    <div class="context-box">
+      <strong style="color:var(--gold);">Venue Night — $275</strong><br>
+      <span style="font-size:13px; opacity:0.85;">Best for bars and restaurants. We set up for a themed event night, groups play while your venue fills up.</span>
+      <br><br>
+      <strong style="color:var(--gold);">Standard Event — $425</strong><br>
+      <span style="font-size:13px; opacity:0.85;">Best for corporate team events and private parties. 2–3 hours, 10–20 people, full setup and operation included.</span>
+      <br><br>
+      <strong style="color:var(--gold);">Premium Event — $750</strong><br>
+      <span style="font-size:13px; opacity:0.85;">Best for client entertainment or larger celebrations. Extended time, up to 30 people, premium experience with add-ons available.</span>
+    </div>
+
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">Which package is most relevant to what you do?</div>
+    <div class="options" id="opts-package">
+      <div class="option" data-value="venue" onclick="selectOption(this,'opts-package',11)">
+        <div class="option-dot"></div> Venue Night — $275 (bar or restaurant)
+      </div>
+      <div class="option" data-value="standard" onclick="selectOption(this,'opts-package',11)">
+        <div class="option-dot"></div> Standard Event — $425 (team or private event)
+      </div>
+      <div class="option" data-value="premium" onclick="selectOption(this,'opts-package',11)">
+        <div class="option-dot"></div> Premium Event — $750 (client entertainment or large group)
+      </div>
+      <div class="option" data-value="unsure" onclick="selectOption(this,'opts-package',11)">
+        <div class="option-dot"></div> Not sure yet
+      </div>
+    </div>
+
+    <div class="section-divider"><span>Your Pricing Reaction</span></div>
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">Does the price feel fair, too high, or too low?</div>
+    <div class="options" id="opts-price-feel">
+      <div class="option" data-value="fair" onclick="selectOption(this,'opts-price-feel',11)">
+        <div class="option-dot"></div> Fair — I'd pay that
+      </div>
+      <div class="option" data-value="high" onclick="selectOption(this,'opts-price-feel',11)">
+        <div class="option-dot"></div> A bit high — I'd need to think about it
+      </div>
+      <div class="option" data-value="too_high" onclick="selectOption(this,'opts-price-feel',11)">
+        <div class="option-dot"></div> Too high — wouldn't fit our budget
+      </div>
+      <div class="option" data-value="low" onclick="selectOption(this,'opts-price-feel',11)">
+        <div class="option-dot"></div> Actually seems low for what you're offering
+      </div>
+    </div>
+
+    <div class="section-divider"><span>In Your Own Words</span></div>
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">What would you actually pay for something like this?</div>
+    <div class="step-sub">Give us a number or range — no wrong answer. This helps us price fairly for HRM.</div>
+    <textarea class="text-input" id="price-own-words" rows="2" placeholder="e.g. 'I'd pay around $400 for a group of 15' or 'Our event budget is usually $500 total so $425 works'"></textarea>
+
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(10)">← BACK</button>
+      <button class="btn-next" id="next-11" onclick="goTo(12)" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 12: Problem validation ── -->
+  <div class="step" id="step-12">
+    <div class="step-label">Your Experience — Step 12 of 16</div>
+    <div class="step-question">Tell us about a time planning a group event was frustrating</div>
+    <div class="step-sub">Think of a real situation — a booking that fell through, an activity that flopped, or a time you just couldn't find the right thing. Your story here is gold for us.</div>
+    <textarea class="text-input" id="pain-story" rows="4" placeholder="e.g. 'We tried to book an escape room for 25 people and they only fit 10 so we had to split the group...' or 'We always end up doing the same boring dinner every year because nothing else fits our budget...'"></textarea>
+
+    <div class="section-divider"><span>Current Workarounds</span></div>
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">What do you usually do when you can't find the right entertainment?</div>
+    <div class="step-sub">How do you handle it right now?</div>
+    <div class="options" id="opts-workaround">
+      <div class="option" data-value="settle" onclick="selectOption(this,'opts-workaround',12)">
+        <div class="option-dot"></div> Settle for something that's just okay
+      </div>
+      <div class="option" data-value="repeat" onclick="selectOption(this,'opts-workaround',12)">
+        <div class="option-dot"></div> Repeat the same thing we did last year
+      </div>
+      <div class="option" data-value="skip" onclick="selectOption(this,'opts-workaround',12)">
+        <div class="option-dot"></div> Skip entertainment and just do dinner
+      </div>
+      <div class="option" data-value="planner" onclick="selectOption(this,'opts-workaround',12)">
+        <div class="option-dot"></div> Hire an event planner to figure it out
+      </div>
+      <div class="option" data-value="noissue" onclick="selectOption(this,'opts-workaround',12)">
+        <div class="option-dot"></div> Honestly it's not usually a problem for me
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(11)">← BACK</button>
+      <button class="btn-next" id="next-12" onclick="goTo(13)" disabled>NEXT →</button>
+    </div>
+    <span class="skip-link" onclick="goTo(13)">Skip this question →</span>
+  </div>
+
+  <!-- ── STEP 13: Barriers + what would make them say yes ── -->
+  <div class="step" id="step-13">
+    <div class="step-label">Your Honest Take — Step 13 of 16</div>
+    <div class="step-question">What would stop you from booking something like this?</div>
+    <div class="step-sub">Select any that apply.</div>
+    <div class="options" id="opts-barriers">
+      <div class="option check" data-value="price" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Price — seems too expensive
+      </div>
+      <div class="option check" data-value="space" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Space — not sure it'd fit our venue or office
+      </div>
+      <div class="option check" data-value="golf_appeal" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Golf isn't really our crowd
+      </div>
+      <div class="option check" data-value="unknown" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Never heard of it — need to see it first
+      </div>
+      <div class="option check" data-value="trust" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Too new — need to trust the company first
+      </div>
+      <div class="option check" data-value="nothing" onclick="toggleCheck(this)">
+        <div class="option-dot"></div> Nothing — I'd actually consider booking this
+      </div>
+    </div>
+
+    <div class="section-divider"><span>What Would Make You Say Yes</span></div>
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">What would you need to see before booking us?</div>
+    <div class="step-sub">Be specific — your answer directly shapes how we launch. Reviews? A demo? Seeing it at another event first?</div>
+    <textarea class="text-input" id="yes-conditions" rows="3" placeholder="e.g. 'I'd want to see some reviews or photos from a real event' or 'If you could do a quick demo at our office I'd book it the same day'"></textarea>
+
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(12)">← BACK</button>
+      <button class="btn-next" onclick="goTo(14)">NEXT →</button>
+    </div>
+    <span class="skip-link" onclick="goTo(14)">Skip →</span>
+  </div>
+
+  <!-- ── STEP 14: Demo + referral ── -->
+  <div class="step" id="step-14">
+    <div class="step-label">Almost There — Step 14 of 16</div>
+    <div class="step-question">Would you be interested in a free demo before committing?</div>
+    <div class="step-sub">We're offering a small number of free demo slots to local businesses before our public launch — no obligation, just come see it.</div>
+    <div class="options" id="opts-demo">
+      <div class="option" data-value="yes_keen" onclick="selectOption(this,'opts-demo',14)">
+        <div class="option-dot"></div> Yes — I'd love to see it in person
+      </div>
+      <div class="option" data-value="yes_maybe" onclick="selectOption(this,'opts-demo',14)">
+        <div class="option-dot"></div> Maybe — depends on timing
+      </div>
+      <div class="option" data-value="no" onclick="selectOption(this,'opts-demo',14)">
+        <div class="option-dot"></div> No thanks — not for me
+      </div>
+    </div>
+
+    <div class="section-divider"><span>Referral</span></div>
+    <div class="step-question" style="font-size:18px; margin-bottom:6px;">Know anyone else who organizes events in HRM?</div>
+    <div class="step-sub">If you refer someone who books with us, we'll send you a $50 thank you. Drop their name or email below.</div>
+    <textarea class="text-input" id="referral-text" rows="2" placeholder="e.g. 'Sarah at Coastal Properties books team events every quarter — sarah@coastalproperties.ca'"></textarea>
+
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(13)">← BACK</button>
+      <button class="btn-next" id="next-14" onclick="goTo(15)" disabled>NEXT →</button>
+    </div>
+    <span class="skip-link" onclick="goTo(15)">Skip →</span>
+  </div>
+
+  <!-- ── STEP 15: Open feedback ── -->
+  <div class="step" id="step-15">
+    <div class="step-label">Final Thoughts — Step 15 of 16</div>
+    <div class="step-question">Anything else you want us to know?</div>
+    <div class="step-sub">Pricing feedback, missing features, things we haven't thought of, or something you wish existed that we're not offering. All of it is useful.</div>
+    <textarea class="text-input" id="feedback-text" rows="5" placeholder="Type anything here — or skip if you're good."></textarea>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(14)">← BACK</button>
+      <button class="btn-next" onclick="goTo(16)">NEXT →</button>
+    </div>
+    <span class="skip-link" onclick="goTo(16)">Skip →</span>
+  </div>
+
+  <!-- ── STEP 16: Contact + discount ── -->
+  <div class="step" id="step-16">
+    <div class="step-label">Almost Done — Step 16 of 16</div>
+    <div class="step-question">Claim your 15% discount</div>
+    <div class="step-sub">Leave your details and we'll send your code. We'll never spam you — we genuinely just want to stay in touch when we launch.</div>
+    <input type="text" class="text-input" id="contact-name" placeholder="Your name">
+    <input type="email" class="text-input" id="contact-email" placeholder="Your email address">
+    <input type="text" class="text-input" id="contact-company" placeholder="Company or business name (optional)">
+    <input type="text" class="text-input" id="contact-role" placeholder="Your role / title (optional)" style="margin-bottom:18px;">
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(15)">← BACK</button>
+      <button class="btn-next" onclick="submitSurvey(false)">SUBMIT & CLAIM DISCOUNT →</button>
+    </div>
+    <span class="skip-link" onclick="submitSurvey(true)">Submit anonymously — no discount</span>
+  </div>
+
+  <!-- ── THANK YOU ── -->
+  <div class="step" id="step-thanks">
+    <span class="thanks-icon">⛳</span>
+    <div class="thanks-title">YOU'RE AWESOME.</div>
+    <div class="thanks-sub">This is exactly the kind of feedback that helps us build something HRM actually wants. Seriously — thank you for taking the time.</div>
+
+    <div class="discount-card" id="discount-card">
+      <div class="discount-label">Your Reward</div>
+      <div class="discount-amount">15% OFF</div>
+      <div class="discount-desc">your first Maritime Mobile Golf booking — valid for 12 months from today.</div>
+      <div class="discount-code-wrap">
+        <span class="discount-code">MMG-SURVEY15</span>
+        <button class="copy-btn" onclick="copyCode(this)">COPY CODE</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="thanks-note">
+      We'll be in touch when we launch. Follow us on Instagram <a href="https://instagram.com/maritimemobilegolf">@maritimemobilegolf</a> to see the simulator in action before we go live.
+      <br><br>
+      Want to chat or see a demo first? Reach us at <a href="mailto:maritimemobilegolf@gmail.com">maritimemobilegolf@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+  const TOTAL = 16;
+  let answers = {};
+
+  function updateProgress(n) {
+    const pct = ((n - 1) / TOTAL) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = n + ' / ' + TOTAL;
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const el = n === 'thanks'
+      ? document.getElementById('step-thanks')
+      : document.getElementById('step-' + n);
+    if (el) el.classList.add('active');
+    if (typeof n === 'number') updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function selectOption(el, groupId, stepNum) {
+    document.querySelectorAll('#' + groupId + ' .option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    answers[groupId] = el.dataset.value;
+    const btn = document.getElementById('next-' + stepNum);
+    if (btn) btn.disabled = false;
+    if (groupId === 'opts-role') adaptQuestions(el.dataset.value);
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('selected');
+  }
+
+  function selectScale(el, groupId, stepNum) {
+    document.querySelectorAll('#' + groupId + ' .scale-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    answers[groupId] = el.dataset.value;
+    const btn = document.getElementById('next-' + stepNum);
+    if (btn) btn.disabled = false;
+  }
+
+  function adaptQuestions(role) {
+    const q2 = document.getElementById('q2-text');
+    const q2s = document.getElementById('q2-sub');
+    const q3 = document.getElementById('q3-text');
+    const q3s = document.getElementById('q3-sub');
+    const q9s = document.getElementById('q9-sub');
+
+    if (role === 'venue') {
+      q2.textContent = 'Who decides when to add entertainment or run a themed event night?';
+      q2s.textContent = 'Is that you, your manager, a partner — who makes that call?';
+      q3.textContent = 'How often do you run private bookings or special event nights?';
+      q3s.textContent = 'Birthday buyouts, corporate functions, themed nights — anything group-focused.';
+      q9s.textContent = 'For a group event night at your venue, what entertainment spend feels reasonable?';
+    } else if (role === 'planner') {
+      q2.textContent = 'When it comes to entertainment, who makes the final booking decision?';
+      q2s.textContent = 'Is it you, your client, or a shared decision?';
+      q3.textContent = 'How many events do you typically plan in a year?';
+      q3s.textContent = 'Any type — corporate, private parties, weddings, celebrations.';
+      q9s.textContent = 'What do your clients typically budget for entertainment per event?';
+    } else {
+      q2.textContent = 'Who makes the final call on booking a team event or entertainment?';
+      q2s.textContent = 'We want to make sure we\'re talking to the right people.';
+      q3.textContent = 'How often do you organize group events or team outings?';
+      q3s.textContent = 'Staff events, client nights, team outings — anything with a group.';
+      q9s.textContent = 'For a group of 10–25 people. What feels like good value vs. overpriced?';
+    }
+  }
+
+  function submitSurvey(anonymous) {
+    // Collect all checkbox answers
+    ['opts-timing','opts-discover','opts-comp','opts-usecase','opts-barriers'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        answers[id] = [...el.querySelectorAll('.option.selected')].map(o => o.dataset.value);
+      }
+    });
+
+    answers.feedback = document.getElementById('feedback-text')?.value || '';
+    answers.first_reaction = document.getElementById('first-reaction-text')?.value || '';
+    answers.price_own_words = document.getElementById('price-own-words')?.value || '';
+    answers.pain_story = document.getElementById('pain-story')?.value || '';
+    answers.yes_conditions = document.getElementById('yes-conditions')?.value || '';
+    answers.referral = document.getElementById('referral-text')?.value || '';
+
+    if (!anonymous) {
+      answers.name = document.getElementById('contact-name')?.value || '';
+      answers.email = document.getElementById('contact-email')?.value || '';
+      answers.company = document.getElementById('contact-company')?.value || '';
+      answers.role = document.getElementById('contact-role')?.value || '';
+    }
+
+    answers.anonymous = anonymous;
+    answers.submittedAt = new Date().toISOString();
+
+    const submitBtn = document.querySelector('#step-16 .btn-next');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'SUBMITTING...'; }
+
+    const FORMSPREE_URL = 'https://formspree.io/f/mjgprlze';
+
+    const roleLabels = { corporate: 'Business / HR / Office Admin', planner: 'Event / Party Planner', venue: 'Bar / Restaurant / Venue', other: 'Other' };
+    const dmLabels = { me: 'I make the final call', me_approval: 'I recommend, need approval', client: 'Client makes the call', committee: 'Group decision', other: 'Someone else' };
+    const freqLabels = { never: 'Rarely / never', once: 'Once a year', few: '2-4 times a year', often: 'Monthly or more' };
+    const sizeLabels = { small: 'Under 10', medium: '10-30', large: '30-75', xlarge: '75+', varies: 'Varies' };
+    const budgetLabels = { under300: 'Under $300', '300to500': '$300-$500', '500to800': '$500-$800', over800: 'Over $800', depends: 'Depends' };
+    const reactLabels = { '1': '1 - Not for me', '2': '2', '3': '3 - Neutral', '4': '4', '5': '5 - I would book this' };
+
+    const payload = {
+      _subject: 'MMG Survey - ' + (answers.name || 'Anonymous') + ' (' + (roleLabels[answers['opts-role']] || 'Unknown') + ')',
+      _replyto: answers.email || '',
+      '01_Name': answers.name || 'Anonymous',
+      '02_Email': answers.email || 'Not provided',
+      '03_Company': answers.company || 'Not provided',
+      '04_Role_Title': answers.role || 'Not provided',
+      '05_Who_They_Are': roleLabels[answers['opts-role']] || 'Not answered',
+      '06_Decision_Maker': dmLabels[answers['opts-dm']] || 'Not answered',
+      '07_Event_Frequency': freqLabels[answers['opts-freq']] || 'Not answered',
+      '08_Group_Size': sizeLabels[answers['opts-size']] || 'Not answered',
+      '09_Seasons': (answers['opts-timing'] || []).join(', ') || 'Not answered',
+      '10_Biggest_Pain': answers['opts-pain'] || 'Not answered',
+      '11_How_Find_Vendors': (answers['opts-discover'] || []).join(', ') || 'Not answered',
+      '12_Competitors_Used': (answers['opts-comp'] || []).join(', ') || 'Not answered',
+      '13_Budget_Range': budgetLabels[answers['opts-budget']] || 'Not answered',
+      '14_Concept_Rating': reactLabels[answers['opts-react']] || 'Not answered',
+      '15_Event_Use_Cases': (answers['opts-usecase'] || []).join(', ') || 'Not answered',
+      '16_Booking_Barriers': (answers['opts-barriers'] || []).join(', ') || 'Not answered',
+      '17_Open_Feedback': answers.feedback || 'None',
+      '17b_First_Reaction': answers.first_reaction || 'None',
+      '17c_Price_Own_Words': answers.price_own_words || 'None',
+      '17d_Pain_Story': answers.pain_story || 'None',
+      '17e_Yes_Conditions': answers.yes_conditions || 'None',
+      '17f_Referral': answers.referral || 'None',
+      '17g_Package_Interest': answers['opts-package'] || 'Not answered',
+      '17h_Price_Feel': answers['opts-price-feel'] || 'Not answered',
+      '17i_Demo_Interest': answers['opts-demo'] || 'Not answered',
+      '17j_Workaround': answers['opts-workaround'] || 'Not answered',
+      '18_Wants_Discount': anonymous ? 'No - anonymous' : 'Yes',
+      '19_Submitted_At': answers.submittedAt,
+    };
+
+    fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      if (anonymous) document.getElementById('discount-card').style.display = 'none';
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('progressCount').textContent = 'Complete';
+      goTo('thanks');
+    })
+    .catch(() => {
+      if (anonymous) document.getElementById('discount-card').style.display = 'none';
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('progressCount').textContent = 'Complete';
+      goTo('thanks');
+    });
+  }
+
+  function copyCode(btn) {
+    navigator.clipboard.writeText('MMG-SURVEY15').then(() => {
+      btn.textContent = 'COPIED';
+      setTimeout(() => btn.textContent = 'COPY CODE', 2000);
+    });
+  }
+
+  updateProgress(1);
+
+</script>
+
+</body>
+</html>
