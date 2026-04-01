@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMG Survey Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2B5F5A;
+    --green-light: #3a7a74;
+    --gold: #A67C52;
+    --gold-light: #c49a6e;
+    --cream: #F2EDE1;
+    --cream-dark: #e5dfd0;
+    --dark: #1C1C1C;
+    --muted: #6b7060;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--green);
+    color: var(--cream);
+    padding: 32px 24px 28px;
+    text-align: center;
+  }
+
+  .header-brand {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+
+  .header-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(166,124,82,0.35);
+    border-radius: 12px;
+    padding: 14px 24px;
+    min-width: 110px;
+  }
+
+  .hero-stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    color: rgba(242,237,225,0.65);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── Content ── */
+  .content {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 32px 0 12px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(43,95,90,0.07);
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .chart-wrap {
+    position: relative;
+    height: 200px;
+  }
+
+  .chart-wrap.tall { height: 260px; }
+
+  /* ── Demo Interest stat cards ── */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .demo-card {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 16px 10px;
+    text-align: center;
+  }
+
+  .demo-card-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .demo-card-num.keen  { color: var(--green); }
+  .demo-card-num.maybe { color: var(--gold); }
+  .demo-card-num.no    { color: var(--muted); }
+
+  .demo-card-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── Loading / error states ── */
+  .state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .state-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+
+  .updated {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 32px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">MARITIME MOBILE GOLF</div>
+  <div class="header-title">SURVEY RESULTS</div>
+  <div class="hero-stats" id="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num" id="stat-total">—</div>
+      <div class="hero-stat-label">Responses</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" id="stat-positive">—</div>
+      <div class="hero-stat-label">Rated 4 or 5 ⭐</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" id="stat-keen">—</div>
+      <div class="hero-stat-label">Want a Demo</div>
+    </div>
+  </div>
+</div>
+
+<div class="content" id="content">
+  <div class="state" id="loading">
+    <span class="state-icon">⛳</span>
+    Loading results...
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  const GREEN      = '#2B5F5A';
+  const GREEN_LIGHT= '#3a7a74';
+  const GOLD       = '#A67C52';
+  const GOLD_LIGHT = '#c49a6e';
+  const MUTED      = '#6b7060';
+  const CREAM      = '#F2EDE1';
+
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.color = MUTED;
+
+  const BAR_COLORS  = [GREEN, GOLD, GREEN_LIGHT, GOLD_LIGHT, MUTED, '#8aada9', '#c2a882', '#4a8c86'];
+  const DONUT_COLORS= [GREEN, GOLD, GREEN_LIGHT, GOLD_LIGHT, MUTED];
+
+  function barChart(ctx, labels, values, horizontal = false) {
+    return new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: BAR_COLORS.slice(0, labels.length),
+          borderRadius: 6,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        indexAxis: horizontal ? 'y' : 'x',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: !horizontal }, ticks: { precision: 0 } },
+          y: { grid: { display: horizontal  }, ticks: { precision: 0 } },
+        }
+      }
+    });
+  }
+
+  function donutChart(ctx, labels, values) {
+    return new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: DONUT_COLORS.slice(0, labels.length),
+          borderWidth: 2,
+          borderColor: '#fff',
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, padding: 12, font: { size: 12 } }
+          }
+        }
+      }
+    });
+  }
+
+  function card(title, innerHTML) {
+    return `<div class="card"><div class="card-title">${title}</div>${innerHTML}</div>`;
+  }
+
+  function chartCard(title, id, tall = false) {
+    return card(title, `<div class="chart-wrap${tall ? ' tall' : ''}"><canvas id="${id}"></canvas></div>`);
+  }
+
+  function orderedCounts(data, keys) {
+    return keys.map(k => [k, data[k] || 0]);
+  }
+
+  async function load() {
+    let data;
+    try {
+      const r = await fetch('/api/results');
+      if (!r.ok) throw new Error('Bad response ' + r.status);
+      data = await r.json();
+    } catch (e) {
+      document.getElementById('content').innerHTML =
+        `<div class="state"><span class="state-icon">⚠️</span>Couldn't load results.<br>Check that the API is deployed and environment variables are set.</div>`;
+      return;
+    }
+
+    // Hero stats
+    document.getElementById('stat-total').textContent    = data.total;
+    document.getElementById('stat-positive').textContent = data.pctPositiveRating + '%';
+    document.getElementById('stat-keen').textContent     = data.pctDemoKeen + '%';
+
+    // Build cards HTML
+    const content = document.getElementById('content');
+    content.innerHTML = `
+      <p class="section-title">Concept Validation</p>
+
+      ${chartCard('CONCEPT RATING', 'chartRating')}
+      ${card('DEMO INTEREST', `<div class="demo-grid" id="demoGrid"></div>`)}
+
+      <p class="section-title">Their World</p>
+
+      ${chartCard('BIGGEST PAIN POINT', 'chartPain', true)}
+      ${chartCard('EVENT FREQUENCY', 'chartFreq')}
+      ${chartCard('GROUP BUDGET', 'chartBudget')}
+
+      <p class="section-title">Pricing & Packages</p>
+
+      ${chartCard('PACKAGE INTEREST', 'chartPkg')}
+      ${chartCard('HOW THE PRICE FEELS', 'chartPrice')}
+
+      <p class="section-title">Who They Are</p>
+
+      ${chartCard('RESPONDENT TYPE', 'chartWho')}
+
+      <p class="updated">Last updated: ${new Date().toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' })}</p>
+    `;
+
+    // ── Concept Rating ──
+    const ratingOrder = ['1 - Not for me','2','3 - Neutral','4','5 - Would book'];
+    const ratingPairs = orderedCounts(data.conceptRating, ratingOrder);
+    barChart(
+      document.getElementById('chartRating'),
+      ratingPairs.map(([k]) => k),
+      ratingPairs.map(([, v]) => v)
+    );
+
+    // ── Demo Interest ──
+    const demoGrid = document.getElementById('demoGrid');
+    const demoItems = [
+      { key: 'Yes - keen', cls: 'keen',  label: 'Yes — Keen' },
+      { key: 'Maybe',      cls: 'maybe', label: 'Maybe'      },
+      { key: 'No',         cls: 'no',    label: 'No'         },
+    ];
+    demoGrid.innerHTML = demoItems.map(({ key, cls, label }) => `
+      <div class="demo-card">
+        <div class="demo-card-num ${cls}">${data.demoInterest[key] || 0}</div>
+        <div class="demo-card-label">${label}</div>
+      </div>
+    `).join('');
+
+    // ── Biggest Pain ──
+    const painOrder = ['Fresh ideas','Logistics','Budget','Crowd pleaser','Reliable vendors','Not hard for me'];
+    const painPairs = orderedCounts(data.biggestPain, painOrder);
+    barChart(
+      document.getElementById('chartPain'),
+      painPairs.map(([k]) => k),
+      painPairs.map(([, v]) => v),
+      true
+    );
+
+    // ── Event Frequency ──
+    const freqOrder = ['Rarely / never','Once a year','2-4x a year','Monthly+'];
+    const freqPairs = orderedCounts(data.eventFrequency, freqOrder);
+    barChart(
+      document.getElementById('chartFreq'),
+      freqPairs.map(([k]) => k),
+      freqPairs.map(([, v]) => v)
+    );
+
+    // ── Budget Range ──
+    const budgetOrder = ['Under $300','$300-$500','$500-$800','Over $800','Depends'];
+    const budgetPairs = orderedCounts(data.budgetRange, budgetOrder);
+    barChart(
+      document.getElementById('chartBudget'),
+      budgetPairs.map(([k]) => k),
+      budgetPairs.map(([, v]) => v)
+    );
+
+    // ── Package Interest ──
+    const pkgOrder = ['Venue Night $275','Standard $425','Premium $750','Not sure'];
+    const pkgPairs = orderedCounts(data.packageInterest, pkgOrder);
+    barChart(
+      document.getElementById('chartPkg'),
+      pkgPairs.map(([k]) => k),
+      pkgPairs.map(([, v]) => v)
+    );
+
+    // ── Price Feel ──
+    const priceOrder = ['Fair','A bit high','Too high','Seems low'];
+    const pricePairs = orderedCounts(data.priceFeel, priceOrder);
+    donutChart(
+      document.getElementById('chartPrice'),
+      pricePairs.map(([k]) => k),
+      pricePairs.map(([, v]) => v)
+    );
+
+    // ── Who They Are ──
+    const whoOrder = ['Business / HR / Admin','Event Planner','Bar / Restaurant / Venue','Other'];
+    const whoPairs = orderedCounts(data.whoTheyAre, whoOrder);
+    donutChart(
+      document.getElementById('chartWho'),
+      whoPairs.map(([k]) => k),
+      whoPairs.map(([, v]) => v)
+    );
+  }
+
+  load();
+</script>
+</body>
+</html>
