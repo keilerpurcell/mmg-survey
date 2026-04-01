@@ -1130,7 +1130,7 @@
     const submitBtn = document.querySelector('#step-16 .btn-next');
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'SUBMITTING...'; }
 
-    const FORMSPREE_URL = 'https://formspree.io/f/mjgprlze';
+    const SUBMIT_URL = '/api/submit';
 
     const roleLabels = { corporate: 'Business / HR / Office Admin', planner: 'Event / Party Planner', venue: 'Bar / Restaurant / Venue', other: 'Other' };
     const dmLabels = { me: 'I make the final call', me_approval: 'I recommend, need approval', client: 'Client makes the call', committee: 'Group decision', other: 'Someone else' };
@@ -1172,7 +1172,7 @@
       '19_Submitted_At': answers.submittedAt,
     };
 
-    fetch(FORMSPREE_URL, {
+    fetch(SUBMIT_URL, {
       method: 'POST',
       headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
