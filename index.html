@@ -386,81 +386,132 @@
     line-height: 1.6;
   }
 
-  .discount-card {
+  /* GIFT CERTIFICATE */
+  #certificate-card {
     background: var(--green);
+    border: 2px solid var(--gold);
     border-radius: 14px;
-    padding: 24px 20px;
-    margin-bottom: 20px;
+    width: 340px;
+    height: 200px;
+    margin: 0 auto 12px;
     position: relative;
     overflow: hidden;
-    text-align: left;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
   }
 
-  .discount-card::before {
-    content: '';
+  #certificate-card::before {
+    content: '⛳';
     position: absolute;
-    top: -40px; right: -40px;
-    width: 160px; height: 160px;
-    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    font-size: 120px;
+    opacity: 0.06;
+    bottom: -20px;
+    right: -10px;
+    line-height: 1;
+    pointer-events: none;
   }
 
-  .discount-label {
+  .cert-inner {
+    padding: 18px 20px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cert-brand {
     font-family: 'Bebas Neue', cursive;
     font-size: 11px;
     letter-spacing: 4px;
     color: var(--gold);
-    opacity: 0.8;
-    margin-bottom: 8px;
+    opacity: 0.85;
   }
 
-  .discount-amount {
+  .cert-divider {
+    height: 1px;
+    background: rgba(166,124,82,0.35);
+    margin: 4px 0;
+  }
+
+  .cert-type {
     font-family: 'Bebas Neue', cursive;
-    font-size: 52px;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(245,240,232,0.5);
+  }
+
+  .cert-presented {
+    font-size: 10px;
+    color: rgba(245,240,232,0.55);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .cert-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 26px;
+    color: #fff;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cert-amount {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
     color: var(--gold);
     letter-spacing: 2px;
     line-height: 1;
-    margin-bottom: 4px;
   }
 
-  .discount-desc {
-    color: rgba(245,240,232,0.75);
-    font-size: 13px;
-    margin-bottom: 18px;
+  .cert-desc {
+    font-size: 10px;
+    color: rgba(245,240,232,0.65);
+    margin-top: 1px;
   }
 
-  .discount-code-wrap {
-    background: rgba(201,168,76,0.15);
-    border: 1.5px dashed rgba(201,168,76,0.5);
-    border-radius: 8px;
-    padding: 12px 16px;
+  .cert-footer {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    align-items: flex-end;
+    border-top: 1px dashed rgba(166,124,82,0.4);
+    padding-top: 8px;
+    margin-top: 4px;
   }
 
-  .discount-code {
+  .cert-code {
     font-family: 'Bebas Neue', cursive;
-    font-size: 22px;
-    letter-spacing: 4px;
+    font-size: 16px;
+    letter-spacing: 3px;
     color: var(--gold);
   }
 
-  .copy-btn {
+  .cert-expiry {
+    font-size: 9px;
+    color: rgba(245,240,232,0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .btn-save-cert {
+    display: block;
+    margin: 0 auto 20px;
     background: var(--gold);
     color: var(--green);
     border: none;
-    border-radius: 6px;
-    padding: 7px 14px;
+    border-radius: 8px;
+    padding: 10px 28px;
     font-family: 'Bebas Neue', cursive;
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 15px;
+    letter-spacing: 2px;
     cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
+    transition: background 0.2s;
   }
 
-  .copy-btn:hover { background: var(--gold-light); }
+  .btn-save-cert:hover { background: var(--gold-light); }
 
   .divider { height: 1px; background: var(--cream-dark); margin: 20px 0; }
 
@@ -1010,15 +1061,28 @@
     <div class="thanks-title">YOU'RE AWESOME.</div>
     <div class="thanks-sub">This is exactly the kind of feedback that helps us build something HRM actually wants. Seriously — thank you for taking the time.</div>
 
-    <div class="discount-card" id="discount-card">
-      <div class="discount-label">Your Reward</div>
-      <div class="discount-amount">15% OFF</div>
-      <div class="discount-desc">your first Maritime Mobile Golf booking — valid for 12 months from today.</div>
-      <div class="discount-code-wrap">
-        <span class="discount-code">MMG-SURVEY15</span>
-        <button class="copy-btn" onclick="copyCode(this)">COPY CODE</button>
+    <div id="certificate-card">
+      <div class="cert-inner">
+        <div>
+          <div class="cert-brand">MARITIME MOBILE GOLF</div>
+          <div class="cert-divider"></div>
+          <div class="cert-type">GIFT VOUCHER</div>
+        </div>
+        <div>
+          <div class="cert-presented">Presented to</div>
+          <div class="cert-name" id="cert-name">VALUED GUEST</div>
+        </div>
+        <div>
+          <div class="cert-amount">15% OFF</div>
+          <div class="cert-desc">Your first Maritime Mobile Golf booking</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-code">MMG-SURVEY15</span>
+          <span class="cert-expiry" id="cert-expiry">Valid 12 months</span>
+        </div>
       </div>
     </div>
+    <button class="btn-save-cert" id="btn-save-cert" onclick="saveCertificate()">&#x1F4BE; SAVE CERTIFICATE</button>
 
     <div class="divider"></div>
 
@@ -1178,29 +1242,46 @@
       body: JSON.stringify(payload)
     })
     .then(() => {
-      if (anonymous) document.getElementById('discount-card').style.display = 'none';
+      populateCertificate();
+      if (anonymous) {
+        document.getElementById('certificate-card').style.display = 'none';
+        document.getElementById('btn-save-cert').style.display = 'none';
+      }
       document.getElementById('progressFill').style.width = '100%';
       document.getElementById('progressCount').textContent = 'Complete';
       goTo('thanks');
     })
     .catch(() => {
-      if (anonymous) document.getElementById('discount-card').style.display = 'none';
-      document.getElementById('progressFill').style.width = '100%';
-      document.getElementById('progressCount').textContent = 'Complete';
-      goTo('thanks');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'SUBMIT & CLAIM DISCOUNT →';
+      }
+      alert('Something went wrong — please try submitting again, or email us at maritimemobilegolf@gmail.com');
     });
   }
 
-  function copyCode(btn) {
-    navigator.clipboard.writeText('MMG-SURVEY15').then(() => {
-      btn.textContent = 'COPIED';
-      setTimeout(() => btn.textContent = 'COPY CODE', 2000);
+  function populateCertificate() {
+    const name = document.getElementById('contact-name')?.value.trim() || 'Valued Guest';
+    document.getElementById('cert-name').textContent = name.toUpperCase();
+    const expiry = new Date();
+    expiry.setFullYear(expiry.getFullYear() + 1);
+    document.getElementById('cert-expiry').textContent =
+      'Expires ' + expiry.toLocaleDateString('en-CA', { month: 'short', year: 'numeric' });
+  }
+
+  function saveCertificate() {
+    const card = document.getElementById('certificate-card');
+    html2canvas(card, { scale: 2, backgroundColor: null, useCORS: true }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'MMG-Gift-Voucher.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
     });
   }
 
   updateProgress(1);
 
 </script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </body>
 </html>
